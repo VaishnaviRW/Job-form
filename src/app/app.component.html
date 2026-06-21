@@ -1,0 +1,153 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-body">
+          <h2 class="text-center">Job Application Form</h2>
+
+          <form #jobForm="ngForm" (ngSubmit)="OnAddJOB()">
+
+            <div class="form-group">
+              <label for="fullname">Full Name*</label>
+              
+              <input required minlength="4" maxlength="50" pattern="^[A-Za-z ]+$" ngModel #fullname="ngModel"
+                name="fullname" type="text" class="form-control">
+
+              <strong *ngIf="fullname.touched && fullname.hasError('required')">
+                <p class="text-danger">Full name is required field</p>
+              </strong>
+              <strong *ngIf="fullname.dirty && fullname.hasError('pattern')">
+                <p class="text-danger">The full name should be character only</p>
+              </strong>
+              <strong *ngIf="fullname.dirty && fullname.hasError('minlength')">
+                <p class="text-danger">Full name required length should be
+                  {{fullname.errors?.['minlength'].requiredLength}}
+                  and Actual length is {{fullname.errors?.['minlength'].actualLength}}
+                </p>
+              </strong>
+
+              <strong *ngIf="fullname.dirty && fullname.hasError('maxlength')">
+                <p class="text-danger">Full name required length should be
+                  {{fullname.errors?.['maxlength'].requiredLength}}
+                  and Actual length is {{fullname.errors?.['maxlength'].actualLength}}
+                </p>
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email*</label>
+              <input required pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" ngModel #email="ngModel"
+                name="email" type="text" class="form-control">
+
+              <strong *ngIf="email.touched && email.hasError('required')">
+                <p class="text-danger">email is required field</p>
+              </strong>
+
+              <strong *ngIf="email.dirty && email.hasError('pattern')">
+                <p class="text-danger">Enter the valid Email id</p>
+              </strong>
+            </div>
+            <div class="form-group">
+              <label for="mobileNo">Mobile number*</label>
+              <input required pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" ngModel #mobileNo="ngModel"
+                name="mobileNo" type="text" class="form-control">
+
+              <strong *ngIf="mobileNo.touched && mobileNo.hasError('required')">
+                <p class="text-danger">mobile number is required field</p>
+              </strong>
+
+              <strong *ngIf="mobileNo.dirty && mobileNo.hasError('pattern')">
+                <p class="text-danger">Enter valid Mobile number </p>
+              </strong>
+
+              <strong *ngIf="mobileNo.dirty && mobileNo.hasError('minlength')">
+                <p class="text-danger">Mobile number required length should be
+                  {{mobileNo.errors?.['minlength'].requiredLength}}
+                  and Actual length is {{mobileNo.errors?.['minlength'].actualLength}}
+                </p>
+              </strong>
+
+              <strong *ngIf="mobileNo.dirty && mobileNo.hasError('maxlength')">
+                <p class="text-danger">Mobile number required length should be
+                  {{mobileNo.errors?.['maxlength'].requiredLength}}
+                  and Actual length is {{mobileNo.errors?.['maxlength'].actualLength}}
+                </p>
+              </strong>
+
+            </div>
+
+            <div class="form-group">
+              <label for="experience">Experience*</label>
+              <input type="text" ngModel #experience="ngModel" name="experience" class="form-control" required>
+              <strong class="text-danger" *ngIf="experience.touched && experience.hasError('required')">
+                Experience Is Required Field
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <div class="form-group">
+                <label *ngFor="let skill of skillsArr" class="mr-2">
+
+                  <input 
+                  required 
+                  ngModel 
+                  [value]="skill"
+                  name="skill" type="checkbox">
+                  {{skill}}
+
+                </label>
+
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resumeUrl">Resume Url*</label>
+              <input required ngModel pattern="https?:\/\/.*" #resumeUrl="ngModel" name="resumeUrl" type="text"
+                class="form-control">
+
+              <strong *ngIf="resumeUrl.touched && resumeUrl.hasError('required')">
+                <p class="text-danger">This is required Field</p>
+              </strong>
+
+
+              <strong *ngIf="resumeUrl.touched && resumeUrl.hasError('pattern')">
+                <p class="text-danger">Enter the valid Url</p>
+              </strong>
+            </div>
+
+            <div class="form-group">
+              <label for="ExpectedSalary">Expected Salary</label>
+              <input 
+              required
+              ExpectedSalary
+              minlength="8"
+              pattern="^[1-9][0-9]{4,6}$"
+              ngModel
+              #ExpectedSalary="ngModel"
+              name="ExpectedSalary"
+              type="text" class="form-control">
+
+              <strong *ngIf="ExpectedSalary.touched && ExpectedSalary.hasError('required')">
+                <p class="text-danger">This is required Field</p>
+              </strong>
+
+               <strong *ngIf="ExpectedSalary.dirty && ExpectedSalary.hasError('minlength')">
+                <p class="text-danger">Expected salary required length should be {{ExpectedSalary.errors?.['minlength'].requiredLength}}
+                  and actual length is {{ExpectedSalary.errors?.['minlength'].actualLength}}
+                </p>
+              </strong>
+
+              <strong *ngIf="ExpectedSalary.touched && ExpectedSalary.hasError('pattern')">
+                <p class="text-danger">This field required only digits not alphabets and special character allowed!!!</p>
+              </strong>
+
+
+            </div>
+
+            <button class="btn btn-primary btn-block">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
